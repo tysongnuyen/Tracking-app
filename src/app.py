@@ -23,9 +23,9 @@ def main():
         parser.error("--check-seconds must be between 5 and 300")
     if args.self_check or args.background_check:
         if args.background_check:
-            from background_check import run
+            from diagnostics.background_check import run
         else:
-            from self_check import run
+            from diagnostics.self_check import run
         result=run()
         if args.result:
             args.result.parent.mkdir(parents=True, exist_ok=True)
@@ -33,13 +33,13 @@ def main():
         elif sys.stdout:
             print(json.dumps(result, ensure_ascii=False))
         return
-    from windows_api import single_instance,reopen_instance,user,kernel
-    from tracking_core import Store
-    from collector import Collector
-    from app_limits import AppLimits
-    from process_blocker import ProcessBlocker
-    from bridge import Bridge
-    from ui_host import run_tray
+    from backend.windows_api import single_instance,reopen_instance,user,kernel
+    from backend.tracking_core import Store
+    from backend.collector import Collector
+    from backend.app_limits import AppLimits
+    from backend.process_blocker import ProcessBlocker
+    from backend.bridge import Bridge
+    from runtime.ui_host import run_tray
     mutex, owner = single_instance()
     if not mutex:
         user.MessageBoxW(None,"Không tạo được khóa phiên chạy.","Tracking App",0x10)
@@ -63,7 +63,7 @@ def main():
         collector = Collector(store, bridge)
         collector.limits = AppLimits(store, ProcessBlocker(excluded_pids=collector.sampler.excluded_pids), collector.queue_limit_event)
         if args.runtime_check:
-            from runtime_meter import RuntimeMeter
+            from diagnostics.runtime_meter import RuntimeMeter
             meter=RuntimeMeter();meter.start()
             collector.set_paused(False)
         collector.start()

@@ -5,8 +5,8 @@ from datetime import datetime, timedelta
 import tempfile
 import unittest
 from types import SimpleNamespace
-from collector import Collector
-from tracking_core import Store, Observation
+from backend.collector import Collector
+from backend.tracking_core import Store, Observation
 
 
 class TrackingStateTests(unittest.TestCase):

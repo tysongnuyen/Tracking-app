@@ -7,13 +7,13 @@ import threading
 import unittest
 from types import SimpleNamespace as NS
 from unittest.mock import patch
-from browser_reader import BrowserProbe
-from ui_host import DashboardHost
+from backend.browser_reader import BrowserProbe
+from runtime.ui_host import DashboardHost
 
 class ResourceTests(unittest.TestCase):
     def test_background_import_does_not_load_gui_or_com(self):
         source=str(Path(__file__).resolve().parents[1]/"src")
-        code="import sys;sys.path.insert(0,"+repr(source)+");import ui_host,collector,pystray;assert 'tkinter' not in sys.modules;assert 'comtypes' not in sys.modules"
+        code="import sys;sys.path.insert(0,"+repr(source)+");import runtime.ui_host,backend.collector,pystray;assert 'tkinter' not in sys.modules;assert 'comtypes' not in sys.modules"
         result=subprocess.run([sys.executable,"-c",code],capture_output=True,text=True,timeout=15)
         self.assertEqual(result.returncode,0,result.stderr)
     def test_dashboard_rpc_and_detach(self):
@@ -37,7 +37,7 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(thread.is_alive());self.assertNotIn(123,Collector.sampler.excluded_pids)
     def test_uia_uses_cache_when_title_is_unchanged(self):
         clock=[100.];sent=[];replies=[]
-        with patch("browser_reader.time.monotonic",side_effect=lambda:clock[0]):
+        with patch("backend.browser_reader.time.monotonic",side_effect=lambda:clock[0]):
             probe=BrowserProbe()
             probe.process=NS(is_alive=lambda:True)
             probe.connection=NS(poll=lambda:bool(replies),recv=lambda:replies.pop(0),send=lambda value:sent.append(value))
@@ -50,7 +50,7 @@ class ResourceTests(unittest.TestCase):
             clock[0]=110;probe.poll_many([(1,2)]);self.assertEqual(len(sent),2)
     def test_uia_releases_worker_when_no_browser_visible(self):
         clock=[0.]
-        with patch("browser_reader.time.monotonic",side_effect=lambda:clock[0]):
+        with patch("backend.browser_reader.time.monotonic",side_effect=lambda:clock[0]):
             probe=BrowserProbe();probe.process=object();clock[0]=16
             with patch.object(probe,"close") as close:
                 probe.poll_many([]);close.assert_called_once()

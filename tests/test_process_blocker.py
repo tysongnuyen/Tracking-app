@@ -11,7 +11,7 @@ import unittest
 import psutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from process_blocker import ProcessBlocker, canonical_path
+from backend.process_blocker import ProcessBlocker, canonical_path
 
 
 class FakeProcess:
@@ -335,7 +335,7 @@ while not (role=="root" and (folder/"exit-root").exists()): time.sleep(.02)
         checker = fixture / "checker.py"
         checker.write_text('''import faulthandler,json,pathlib,sys,time
 sys.path.insert(0,sys.argv[1])
-from process_blocker import ProcessBlocker,canonical_path
+from backend.process_blocker import ProcessBlocker,canonical_path
 import psutil
 folder=pathlib.Path(__file__).parent
 trace=(folder/"trace.txt").open("w")

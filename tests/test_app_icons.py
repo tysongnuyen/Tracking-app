@@ -5,7 +5,7 @@ import ctypes as c
 from ctypes import wintypes as w
 import os
 import unittest
-from app_icons import extract_icon, resolve_executable
+from frontend.app_icons import extract_icon, resolve_executable
 
 
 class WindowsIconTests(unittest.TestCase):

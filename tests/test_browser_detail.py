@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta
 from types import SimpleNamespace as NS
-from tracking_core import Store, Observation
-from collector import observations_for
-from dashboard_model import overview, browser_detail, chart_parts
-from visibility import WindowGeometry as W
+from backend.tracking_core import Store, Observation
+from backend.collector import observations_for
+from shared.dashboard_model import overview, browser_detail, chart_parts
+from backend.visibility import WindowGeometry as W
 
 class BrowserDetailTests(unittest.TestCase):
     def setUp(self):

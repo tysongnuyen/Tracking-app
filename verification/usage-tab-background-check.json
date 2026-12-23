@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tk_loaded": false,
+  "uia_loaded": false,
+  "dashboard_started": false,
+  "uia_worker_started": false,
+  "duration_seconds": 10.01,
+  "rss_mib": 28.6,
+  "cpu_one_core_percent": 0.0,
+  "note": "Synthetic 20-window aggregation and tray imports only. No real Windows hooks, visible tray, live UIA or browser workload. Not a guarantee of actual tracking resource usage."
+}

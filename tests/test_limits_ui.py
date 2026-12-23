@@ -5,7 +5,7 @@ import tkinter as tk
 import time
 import unittest
 
-from limits_ui import LimitsView, limit_minutes
+from frontend.limits_ui import LimitsView, limit_minutes
 
 
 class FakeLimits:
