@@ -6,9 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import tkinter as tk
 import unittest
 
-from comparison_ui import ComparisonView, comparison_color, raster_pie
-from dashboard_model import OTHER, display_name, duration, rank_apps
-from ui_widgets import CARD
+from frontend.comparison_ui import ComparisonView, comparison_color, raster_pie
+from shared.dashboard_model import OTHER, display_name, duration, rank_apps
+from frontend.ui_widgets import CARD
 
 
 def ranked(count=3):
@@ -85,22 +85,27 @@ class ComparisonUiTests(unittest.TestCase):
                 for item in self.view.legend_canvas.find_withtag("rows")
                 if self.view.legend_canvas.type(item) == "text"]
 
-    def test_both_modes_use_same_period_total_and_data(self):
-        rows, total = self.show_pie(20)
+    def test_pie_is_default_and_ranking_table_is_removed(self):
+        rows, total = ranked(20)
+        self.view.set_data(rows, total, period=("2026-10-12","2026-10-18"))
+        self.root.update_idletasks()
+        self.assertEqual(self.view.mode, "pie")
         self.assertEqual(self.view.pie_panel.winfo_manager(), "pack")
-        self.assertEqual(self.view.table.winfo_manager(), "")
+        self.assertFalse(hasattr(self.view, "ranking_button"))
+        self.assertFalse(hasattr(self.view, "table"))
+        self.assertIsNone(self.view.usage)
         self.assertEqual(len(self.view.pie_slices), 11)
         self.assertEqual(self.view.pie_slices[-1]["name"], "Khác")
         self.assertEqual(sum(len(part["members"]) for part in self.view.pie_rows), 20)
         self.assertEqual(len(self.view.pie_canvas.find_withtag("pie")), 1)
-        self.assertEqual(len({row["color"] for row in self.view.ranked_rows}), 20)
+        self.assertEqual(len({row["color"] for row in self.view.app_rows}), 20)
         self.assertEqual(self.view.period, ("2026-10-12", "2026-10-18"))
         self.view.set_mode("ranking")
         self.root.update_idletasks()
-        self.assertEqual(self.view.table.winfo_manager(), "pack")
-        self.assertEqual(self.view.pie_panel.winfo_manager(), "")
+        self.assertEqual(self.view.mode, "pie")
+        self.assertEqual(self.view.pie_panel.winfo_manager(), "pack")
         self.assertEqual(self.view.total, total)
-        self.assertEqual([row["share"] for row in self.view.ranked_rows], [row["share"] for row in rows])
+        self.assertEqual([row["share"] for row in self.view.app_rows], [row["share"] for row in rows])
 
     def test_other_starts_collapsed_and_click_reveals_then_hides_children(self):
         self.grouped_fixture()
@@ -211,19 +216,19 @@ class ComparisonUiTests(unittest.TestCase):
     def test_grouping_search_and_expansion_do_not_mutate_ranking_input(self):
         rows, total = self.grouped_fixture()
         original = copy.deepcopy(rows)
-        ranked_before = copy.deepcopy(self.view.ranked_rows)
+        ranked_before = copy.deepcopy(self.view.app_rows)
         self.click_other()
         self.view.query.set("small")
         self.root.update_idletasks()
         self.view.set_mode("ranking")
         self.root.update_idletasks()
         self.assertEqual(rows, original)
-        self.assertEqual(self.view.ranked_rows, ranked_before)
+        self.assertEqual(self.view.app_rows, ranked_before)
         self.assertEqual([row["name"] for row in self.view.visible_rows],
                          ["SmallOne.exe", "SmallTwo.exe"])
         self.assertEqual([row["share"] for row in self.view.visible_rows], [3, 2])
         self.assertEqual(self.view.total, total)
-        self.assertNotIn("Khác", [row["name"] for row in self.view.ranked_rows])
+        self.assertNotIn("Khác", [row["name"] for row in self.view.app_rows])
 
     def test_search_filters_legend_without_changing_pie_denominator(self):
         rows, total = self.show_pie(3)

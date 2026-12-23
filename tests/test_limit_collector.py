@@ -7,9 +7,9 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 
-from collector import Collector
-from tracking_core import Store
-from windows_api import Sample
+from backend.collector import Collector
+from backend.tracking_core import Store
+from backend.windows_api import Sample
 
 
 class LimitCollectorTests(unittest.TestCase):
@@ -37,8 +37,8 @@ class LimitCollectorTests(unittest.TestCase):
                         if pause_after_first and self.loops == 1:collector.set_paused(True)
                 collector.stop_event = Stop()
                 now = datetime(2026, 10, 18, 12, tzinfo=timezone.utc)
-                with patch("collector.time.monotonic", side_effect=[0, 1, 2, 3]), \
-                     patch("collector.datetime") as clock:
+                with patch("backend.collector.time.monotonic", side_effect=[0, 1, 2, 3]), \
+                     patch("backend.collector.datetime") as clock:
                     clock.now.side_effect = [now + timedelta(seconds=n) for n in range(4)]
                     collector._run()
                 return calls, len(samples)

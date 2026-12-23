@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from datetime import datetime,timedelta,timezone
 from types import SimpleNamespace as NS
-from visibility import WindowGeometry as W,visible_windows
-from tracking_core import Store,Observation
-from collector import observations_for,match_window,uia_candidates
+from backend.visibility import WindowGeometry as W,visible_windows
+from backend.tracking_core import Store,Observation
+from backend.collector import observations_for,match_window,uia_candidates
 
 class GeometryTests(unittest.TestCase):
     def test_side_by_side(self):

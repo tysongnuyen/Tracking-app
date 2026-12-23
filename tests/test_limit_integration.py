@@ -7,8 +7,8 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 
-from collector import Collector
-from ui_host import DashboardHost, ui_worker, limit_notification_message
+from backend.collector import Collector
+from runtime.ui_host import DashboardHost, ui_worker, limit_notification_message
 
 
 class LimitIntegrationTests(unittest.TestCase):
@@ -52,7 +52,7 @@ class LimitIntegrationTests(unittest.TestCase):
                 limits.set_enabled(5, False);limits.delete_rule(5)
             def show_page(self, page):pages.append(page)
             def close(self):pass
-        with patch.dict(sys.modules, {"tkinter": NS(Tk=lambda: root), "desktop_ui": NS(Desktop=FakeDesktop)}):
+        with patch.dict(sys.modules, {"tkinter": NS(Tk=lambda: root), "frontend.desktop_ui": NS(Desktop=FakeDesktop)}):
             ui_worker(connection, dict(path="test.sqlite3", token="", bridge_error="", page="limits"))
         self.assertEqual(sent, [("limits_rules", ()), ("limits_save", (r"C:\Apps\a.exe", 180, True)),
                                 ("limits_save", (r"C:\Apps\a.exe", 180, True, "Friendly App")),

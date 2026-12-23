@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 import tempfile
 import unittest
 
-from dashboard_model import COLORS, OTHER, rank_apps
-from tracking_core import Observation, Store
+from shared.dashboard_model import COLORS, OTHER, rank_apps
+from backend.tracking_core import Observation, Store
 
 
 class RankingTests(unittest.TestCase):

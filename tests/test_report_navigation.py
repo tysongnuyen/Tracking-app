@@ -7,7 +7,7 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 
-from ui_host import DashboardHost, ui_worker, weekly_notification_message
+from runtime.ui_host import DashboardHost, ui_worker, weekly_notification_message
 
 
 class ReportNavigationTests(unittest.TestCase):
@@ -49,7 +49,7 @@ class ReportNavigationTests(unittest.TestCase):
             def close(self):
                 pass
         with patch.dict(sys.modules, {"tkinter": NS(Tk=lambda: root),
-                                      "desktop_ui": NS(Desktop=FakeDesktop)}):
+                                      "frontend.desktop_ui": NS(Desktop=FakeDesktop)}):
             ui_worker(connection, dict(path="test.sqlite3", token="", bridge_error="", page="comparison"))
         self.assertEqual(calls, ["comparison", "show"])
 

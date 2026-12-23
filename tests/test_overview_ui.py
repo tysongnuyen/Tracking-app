@@ -6,8 +6,8 @@ import tkinter as tk
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from overview_ui import UsageTable
-from dashboard_model import duration
+from frontend.overview_ui import UsageTable
+from shared.dashboard_model import duration
 
 
 class UsageTableTests(unittest.TestCase):

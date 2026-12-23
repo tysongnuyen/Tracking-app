@@ -7,9 +7,9 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from app_catalog import (_ShortcutReader, _com_method, _executable_name,
+from backend.app_catalog import (_ShortcutReader, _com_method, _executable_name,
                          _shortcut_files, _shortcut_target, discover_apps)
-from process_blocker import canonical_path
+from backend.process_blocker import canonical_path
 
 
 class AppCatalogTests(unittest.TestCase):

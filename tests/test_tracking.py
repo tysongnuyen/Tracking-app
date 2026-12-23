@@ -6,9 +6,9 @@ from types import SimpleNamespace as NS
 import tempfile
 import unittest
 from unittest.mock import patch
-from tracking_core import Store, Observation, export_csv
-from browser_reader import hostname, read_address
-from collector import observations_for
+from backend.tracking_core import Store, Observation, export_csv
+from backend.browser_reader import hostname, read_address
+from backend.collector import observations_for
 
 class StorageTests(unittest.TestCase):
     def setUp(self):
@@ -108,14 +108,14 @@ class BrowserTests(unittest.TestCase):
         ui=NS(ElementFromHandle=lambda hwnd:root,CreatePropertyCondition=lambda *args:args,CreateOrCondition=lambda *args:args,CreateAndCondition=lambda *args:args,CompareElements=lambda a,b:a is b,ControlViewWalker=NS(GetParentElement=lambda e:e.parent))
         return sdk,ui
     def test_reads_known_address_field(self):
-        with patch("browser_reader.ui_automation",return_value=self.fake_api()):
+        with patch("backend.browser_reader.ui_automation",return_value=self.fake_api()):
             self.assertEqual(read_address(123)[0],"youtube.com")
     def test_does_not_read_page_inputs(self):
-        with patch("browser_reader.ui_automation",return_value=self.fake_api(in_document=True)):
+        with patch("backend.browser_reader.ui_automation",return_value=self.fake_api(in_document=True)):
             self.assertIsNone(read_address(123)[0])
     def test_does_not_attribute_typed_or_hidden_address(self):
         for kwargs in ({"focused":True},{"offscreen":True}):
-            with patch("browser_reader.ui_automation",return_value=self.fake_api(**kwargs)):
+            with patch("backend.browser_reader.ui_automation",return_value=self.fake_api(**kwargs)):
                 self.assertIsNone(read_address(123)[0])
 
 if __name__=="__main__":

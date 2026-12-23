@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import pystray
 from pystray._util import win32
 
-from notification_icon import NIN_BALLOONUSERCLICK, NotificationIcon
+from runtime.notification_icon import NIN_BALLOONUSERCLICK, NotificationIcon
 
 
 class NotificationIconTests(unittest.TestCase):

@@ -9,9 +9,9 @@ from types import SimpleNamespace as NS
 import multiprocessing as mp
 from unittest.mock import patch
 
-from dashboard_model import rank_apps
-from tracking_core import Observation, Store
-from ui_host import DashboardHost, ui_worker
+from shared.dashboard_model import rank_apps
+from backend.tracking_core import Observation, Store
+from runtime.ui_host import DashboardHost, ui_worker
 
 
 class WeeklyReportTests(unittest.TestCase):
@@ -138,7 +138,7 @@ class WeeklyReportTests(unittest.TestCase):
             def close(self):
                 pass
         with patch.dict(sys.modules, {"tkinter": NS(Tk=lambda: root),
-                                      "desktop_ui": NS(Desktop=FakeDesktop)}):
+                                      "frontend.desktop_ui": NS(Desktop=FakeDesktop)}):
             ui_worker(connection, dict(path="test.sqlite3", token="", bridge_error=""))
         self.assertEqual(sent, [("report", ("2026-02-01",)),
                                 ("report", ("2026-02-01",)),

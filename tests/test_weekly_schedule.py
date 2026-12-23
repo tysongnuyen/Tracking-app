@@ -5,8 +5,8 @@ from datetime import date, datetime, timedelta, timezone
 import tempfile
 import unittest
 
-from tracking_core import Observation, Store
-from weekly_report import WeeklyReporter, due_week, trailing_week
+from backend.tracking_core import Observation, Store
+from backend.weekly_report import WeeklyReporter, due_week, trailing_week
 
 
 class FakeStore:

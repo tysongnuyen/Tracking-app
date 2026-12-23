@@ -6,8 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from comparison_model import pie_parts
-from dashboard_model import OTHER
+from backend.comparison_model import pie_parts
+from shared.dashboard_model import OTHER
 
 
 def app(name, seconds, color="#82AFFF"):

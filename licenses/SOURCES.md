@@ -14,3 +14,4 @@ Upstream sources:
 - PyInstaller and its bootloader: https://github.com/pyinstaller/pyinstaller (6.22.3)
 
 To rebuild with a modified dependency, change its pinned requirement to your local source checkout and run build.cmd. Python/Tcl/Tk runtime license texts are also provided with the release.
+- pywin32: https://github.com/mhammond/pywin32 (312)

@@ -6,15 +6,15 @@ import json
 import tempfile
 import unittest
 from unittest.mock import patch
-from tracking_core import Store
-from bridge import Bridge
+from backend.tracking_core import Store
+from backend.bridge import Bridge
 
 class BridgeTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix="tracking-bridge-test-")
         self.store=Store(Path(self.temp.name)/"test.sqlite3")
         # Bind an ephemeral, test-only loopback port; no production listener touched.
-        self.port_patch=patch("bridge.PORT",0)
+        self.port_patch=patch("backend.bridge.PORT",0)
         self.port_patch.start()
         self.bridge=Bridge(self.store)
         self.bridge.start()
