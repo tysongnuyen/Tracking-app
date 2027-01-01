@@ -82,7 +82,7 @@ class ComparisonView(tk.Frame):
             button.itemconfigure(button.text_id, font=("Segoe UI Semibold", -14))
             button.place(x=x, y=4)
             return button
-        self.pie_button = tab("Biểu đồ tròn", "pie", 4, 134)
+        self.pie_button = tab("Theo ứng dụng", "pie", 4, 134)
         self.usage_button = tab("Thời gian sử dụng", "usage", 138, 176)
         self.summary = tk.StringVar()
         self.summary_label = tk.Label(self, textvariable=self.summary, bg=BG, fg=MUTED,

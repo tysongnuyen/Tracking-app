@@ -2,6 +2,7 @@
 import os
 
 import win32cred
+import win32timezone  # CredRead nạp ngầm module này. Import ở đây để PyInstaller đóng gói vào EXE.
 from pywintypes import error as WindowsError
 
 

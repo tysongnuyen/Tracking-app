@@ -187,6 +187,15 @@ class UsageTabTests(unittest.TestCase):
         self.assertEqual(self.tab.chart.total, 0)
         self.post.assert_not_called()
 
+    def test_unexpected_key_error_is_shown_instead_of_silent(self):
+        """Bản EXE từng thiếu win32timezone nên đọc key lỗi mà không báo gì."""
+        self.key.side_effect = ModuleNotFoundError("No module named 'win32timezone'")
+        self.open_tab()
+        self.assertIn("API key", self.tab.status.get())
+        self.assertFalse(self.tab.busy)
+        self.assertEqual(len(self.tab.table.rows), 4)
+        self.post.assert_not_called()
+
     def test_network_error_does_not_loop_or_hide_data(self):
         self.post.side_effect = TimeoutError()
         self.open_tab()
@@ -210,6 +219,10 @@ class UsageTabTests(unittest.TestCase):
             self.assertEqual(ui.entry.get(), "")
             ui.delete.invoke()
             remove.assert_called_once()
+
+    def test_credentials_import_win32timezone_for_the_packaged_exe(self):
+        """CredRead nạp win32timezone ngầm, PyInstaller chỉ thấy khi có import trực tiếp."""
+        self.assertTrue(hasattr(credentials, "win32timezone"))
 
     def test_key_roundtrip_uses_windows_user_scope(self):
         with patch.object(credentials, "win32cred") as vault:

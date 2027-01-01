@@ -93,6 +93,10 @@ class UsageReport(tk.Frame):
         except RuntimeError as exc:
             self.message(str(exc), error=True)
             return
+        except Exception:
+            # EXE không có console nên lỗi lạ phải hiện ra, nếu không tab sẽ im lặng bỏ qua.
+            self.message("Không đọc được API key đã lưu. Hãy lưu lại key trong Cài đặt.", error=True)
+            return
         if not key:
             self.message("Thêm TypeSafe API key trong Cài đặt rồi mở lại tab để phân loại.", error=True)
             return
